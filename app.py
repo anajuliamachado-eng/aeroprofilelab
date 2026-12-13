@@ -157,7 +157,27 @@ st.set_page_config(page_title="AeroProfile Lab", layout="wide")
 
 st.title("🛩️ AeroProfile Lab — Análise Aerodinâmica via Visão Computacional")
 st.markdown("Faça o upload da imagem de um perfil aerodinâmico para extrair sua geometria e simular suas curvas características.")
+with st.expander("📚 Base Teórica, Equações e Referências Utilizadas", expanded=True):
+    st.markdown("""
+    Os cálculos do **AeroProfile Lab** fundamentam-se na aerodinâmica clássica subsônica e em correlações empíricas de engenharia:
 
+    * **1. Geometria do Perfil (NACA / Abbott & Von Doenhoff):** Extração da razão espessura-corda ($t/c$) a partir da segmentação de contorno via visão computacional:
+      $$\\frac{t}{c} = \\frac{y_{\\max} - y_{\\min}}{x_{\\text{BF}} - x_{\\text{BA}}}$$
+
+    * **2. Coeficiente de Sustentação ($C_L$) — Teoria do Aerofólio Fino (Anderson):** No regime linear (antes do estol), a sustentação cresce proporcionalmente ao ângulo de ataque efetivo ($\alpha - \alpha_0$) com inclinação teórica de $2\pi\\text{ rad}^{-1}$ ($\approx 0{,}11\\text{ grau}^{-1}$), seguida de queda parabólica após o ângulo crítico de estol ($\alpha_{\\text{stall}}$):
+      $$C_L(\\alpha) = 2\\pi \\left(\\alpha - \\alpha_0\\right) \\quad \\text{(regime linear)}$$
+
+    * **3. Coeficiente de Arrasto ($C_D$) — Polar de Arrasto Clássica & Correlação de Hoerner:** O arrasto total combina o arrasto parasita mínimo ($C_{D0}$, estimado em função da espessura relativa $t/c$ segundo Hoerner) com o arrasto induzido pela sustentação:
+      $$C_D = C_{D0}\\left(\\frac{t}{c}\\right) + k \\cdot C_L^2$$
+
+    * **4. Eficiência Aerodinâmica ($E$):** Razão entre sustentação gerada e arrasto produzido (maximizada no ponto de tangência da reta partindo da origem na Polar de Arrasto):
+      $$E = \\frac{C_L}{C_D}$$
+
+    **Referências Bibliográficas:**
+    * ANDERSON, J. D. *Fundamentals of Aerodynamics*. McGraw-Hill.
+    * ABBOTT, I. H.; VON DOENHOFF, A. E. *Theory of Wing Sections*. Dover Publications.
+    * HOERNER, S. F. *Fluid-Dynamic Drag*. Hoerner Fluid Dynamics.
+    """)
 # Barra lateral com os controles interativos
 st.sidebar.header("Parâmetros da Simulação")
 arquivo_upado = st.sidebar.file_uploader("Envie a imagem do aerofólio (PNG/JPG)", type=["png", "jpg", "jpeg"])
