@@ -164,7 +164,7 @@ with st.expander("📚 Base Teórica, Equações e Referências Utilizadas", exp
     * **1. Geometria do Perfil (NACA / Abbott & Von Doenhoff):** Extração da razão espessura-corda ($t/c$) a partir da segmentação de contorno via visão computacional:
       $$\frac{t}{c} = \frac{y_{\max} - y_{\min}}{x_{\text{BF}} - x_{\text{BA}}}$$
 
-    * **2. Coeficiente de Sustentação ($C_L$) — Teoria do Aerofólio Fino (Anderson):** No regime linear (antes do estol), a sustentação cresce proporcionalmente ao ângulo de ataque efetivo ($\alpha - \alpha_0$) com inclinação teórica de $2\pi\text{ rad}^{-1}$ ($\approx 0{,}11\text{ grau}^{-1}$), seguida de queda parabólica após o ângulo crítico de estol ($\alpha_{\text{stall}}$):
+    * **2. Coeficiente de Sustentação ($C_L$) — Teoria do Aerofólio Fino:** No regime linear (antes do estol), a sustentação cresce proporcionalmente ao ângulo de ataque efetivo ($\alpha - \alpha_0$) com inclinação teórica de $2\pi\text{ rad}^{-1}$ ($\approx 0{,}11\text{ grau}^{-1}$), seguida de queda parabólica após o ângulo crítico de estol ($\alpha_{\text{estol}}$):
       $$C_L(\alpha) = 2\pi \left(\alpha - \alpha_0\right) \quad \text{(regime linear)}$$
 
     * **3. Coeficiente de Arrasto ($C_D$) — Polar de Arrasto Clássica & Correlação de Hoerner:** O arrasto total combina o arrasto parasita mínimo ($C_{D0}$, estimado em função da espessura relativa $t/c$ segundo Hoerner) com o arrasto induzido pela sustentação:
